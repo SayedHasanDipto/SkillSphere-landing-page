@@ -23,7 +23,7 @@ const Navbar = () => {
                     </li>
                     <li>
                         <Button variant="ghost">
-                            <Link href={"/all-photos"}>All Photos</Link>
+                            <Link href={"/courses"}>Courses</Link>
                         </Button>
                     </li>
                     <li>
