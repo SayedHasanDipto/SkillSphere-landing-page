@@ -1,8 +1,16 @@
-import React from 'react';
+import ProjectCard from './ProjectCard';
 
-const Popularcourses = () => {
+const Popularcourses = async () => {
+
+    const jsonData = await fetch('https://skill-sphere-landing-page-nine.vercel.app/data.json')
+    const data = await jsonData.json()
+    // console.log(data);
+
+
+
+
     return (
-        <div className='container mt-18 min-h-dvh mx-auto bg-base-200'>
+        <div className='container mt-18 min-h-dvh mx-auto'>
             <div className='mb-10'>
                 <h1 className='font-semibold text-blue-400 mb-4'>TOP RATED</h1>
                 <h1 className='font-bold text-5xl mb-2'>Popular Courses</h1>
@@ -10,15 +18,11 @@ const Popularcourses = () => {
             </div>
             <div>
                 <div className='grid md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                    <div className='bg-white rounded-lg shadow-md p-6'>
-                        <h2 className='font-semibold text-lg mb-2'>Full-Stack Web Development</h2>
-                    </div>
-                    <div className='bg-white rounded-lg shadow-md p-6'>
-                        <h2 className='font-semibold text-lg mb-2'>Full-Stack Web Development</h2>
-                    </div>
-                    <div className='bg-white rounded-lg shadow-md p-6'>
-                        <h2 className='font-semibold text-lg mb-2'>Full-Stack Web Development</h2>
-                    </div>
+                    {
+                        data.courses.slice(0, 3).map((course) => (
+                            <ProjectCard key={course.id} course={course}></ProjectCard>
+                        ))
+                    }
                 </div>
             </div>
         </div>
